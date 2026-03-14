@@ -880,7 +880,7 @@ native_endpoint_default_parser: Parser | None = None)**
             **SystemExit** – On automatic help output paths.
 
     **path(path: str, endpoint: EndpointProtocol | Callable | None =
-    None, help_: str | None = None, /, replace_endpoint: bool = True)
+    None, help_: str | None = None, *, replace_endpoint: bool = True)
     -> None**
 
         Register or update one command path endpoint.
@@ -2177,7 +2177,7 @@ native_endpoint_default_parser: Parser | None = None)**
             **SystemExit** – On automatic help output paths.
 
     **path(path: str, endpoint: EndpointProtocol | Callable | None =
-    None, help_: str | None = None, /, replace_endpoint: bool = True)
+    None, help_: str | None = None, *, replace_endpoint: bool = True)
     -> None**
 
         Register or update one command path endpoint.
