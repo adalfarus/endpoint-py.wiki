@@ -1135,7 +1135,8 @@ NativeParserEnabledFlags)**
             Flag-name/type mapping.
 
     **parse_args(args: list[str], arguments: list[Argument],
-    endpoint_path: str) -> tuple[list[Any], dict[str, Any]]**
+    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
+    tuple[list[Any], dict[str, Any]]**
 
         Parse CLI tokens against endpoint argument definitions.
 
@@ -1231,8 +1232,8 @@ NativeParserEnabledFlags)**
             Mapping of flag names to expected value types.
 
     **abstractmethod parse_args(args: list[str], arguments:
-    list[Argument], endpoint_path: str) -> tuple[list[Any], dict[str,
-    Any]]**
+    list[Argument], endpoint_path: str, endpoint_help_func:
+    Callable[[], str]) -> tuple[list[Any], dict[str, Any]]**
 
         Parse CLI arguments.
 
@@ -1243,6 +1244,9 @@ NativeParserEnabledFlags)**
 
             *   **endpoint_path** – Endpoint identifier for
                 diagnostics.
+
+            *   **endpoint_help_func** – Endpoint help in case of
+                error.
 
         :Returns:
             Parsed ``(positional, keyword)`` values.
@@ -1375,7 +1379,8 @@ endpoint.parser_collection module
         Return supported configuration flags.
 
     **parse_args(args: list[str], arguments: list[Argument],
-    endpoint_path: str) -> tuple[list[Any], dict[str, Any]]**
+    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
+    tuple[list[Any], dict[str, Any]]**
 
         Parse tokens using stdlib argparse.
 
@@ -1470,7 +1475,8 @@ Any])**
         Return supported configuration flags.
 
     **parse_args(args: list[str], arguments: list[Argument],
-    endpoint_path: str) -> tuple[list[Any], dict[str, Any]]**
+    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
+    tuple[list[Any], dict[str, Any]]**
 
         Parse tokens using the optimized fast-path grammar.
 
@@ -1523,7 +1529,8 @@ dict[str, Any])**
         Return supported configuration flags.
 
     **parse_args(args: list[str], arguments: list[Argument],
-    endpoint_path: str) -> tuple[list[Any], dict[str, Any]]**
+    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
+    tuple[list[Any], dict[str, Any]]**
 
         Parse tokens using long/short options and positionals.
 
@@ -1576,7 +1583,8 @@ dict[str, Any])**
         Return supported configuration flags.
 
     **parse_args(args: list[str], arguments: list[Argument],
-    endpoint_path: str) -> tuple[list[Any], dict[str, Any]]**
+    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
+    tuple[list[Any], dict[str, Any]]**
 
         Parse tokens with strict DFA-style rules.
 
@@ -1625,7 +1633,8 @@ Any])**
         Return supported configuration flags.
 
     **parse_args(args: list[str], arguments: list[Argument],
-    endpoint_path: str) -> tuple[list[Any], dict[str, Any]]**
+    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
+    tuple[list[Any], dict[str, Any]]**
 
         Parse tokens using tiny parser rules.
 
@@ -1704,7 +1713,8 @@ dict[str, Any])**
     ``option_terminator: str``
 
     **parse_args(args: list[str], arguments: list[Argument],
-    endpoint_path: str) -> tuple[list[Any], dict[str, Any]]**
+    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
+    tuple[list[Any], dict[str, Any]]**
 
         Parse tokens with stream semantics and advanced option
         handling.
