@@ -35,6 +35,9 @@ endpoint
                 <endpoint#endpoint.endpoints.ArgparseEndpoint.set_implicit_argument_default>`_
             *   `ArgparseEndpoint.set_implicit_argument_type()
                 <endpoint#endpoint.endpoints.ArgparseEndpoint.set_implicit_argument_type>`_
+        *   `CallingFunc <endpoint#endpoint.endpoints.CallingFunc>`_
+            *   `CallingFunc.__init__()
+                <endpoint#endpoint.endpoints.CallingFunc.__init_\_>`_
         *   `EndpointError
             <endpoint#endpoint.endpoints.EndpointError>`_
             *   `EndpointError.__init__()
@@ -433,3 +436,80 @@ endpoint
         *   `structure_help()
             <endpoint#endpoint.structure.structure_help>`_
     *   `Module contents <endpoint#module-endpoint>`_
+        *   `ArgparseEndpoint <endpoint#endpoint.ArgparseEndpoint>`_
+            *   `ArgparseEndpoint.__init__()
+                <endpoint#endpoint.ArgparseEndpoint.__init_\_>`_
+            *   `ArgparseEndpoint.add_argument()
+                <endpoint#endpoint.ArgparseEndpoint.add_argument>`_
+            *   `ArgparseEndpoint.call()
+                <endpoint#endpoint.ArgparseEndpoint.call>`_
+            *   `ArgparseEndpoint.clear_implicit_argument_defaults()
+                <endpoint#endpoint.ArgparseEndpoint.clear_implicit_argument_defaults>`_
+            *   `ArgparseEndpoint.generate_help()
+                <endpoint#endpoint.ArgparseEndpoint.generate_help>`_
+            *   `ArgparseEndpoint.get_argparse()
+                <endpoint#endpoint.ArgparseEndpoint.get_argparse>`_
+            *   `ArgparseEndpoint.get_help_str()
+                <endpoint#endpoint.ArgparseEndpoint.get_help_str>`_
+            *   `ArgparseEndpoint.parse()
+                <endpoint#endpoint.ArgparseEndpoint.parse>`_
+            *   `ArgparseEndpoint.set_argparse()
+                <endpoint#endpoint.ArgparseEndpoint.set_argparse>`_
+            *   `ArgparseEndpoint.set_calling_func()
+                <endpoint#endpoint.ArgparseEndpoint.set_calling_func>`_
+            *   `ArgparseEndpoint.set_help_str()
+                <endpoint#endpoint.ArgparseEndpoint.set_help_str>`_
+            *   `ArgparseEndpoint.set_implicit_argument_default()
+                <endpoint#endpoint.ArgparseEndpoint.set_implicit_argument_default>`_
+            *   `ArgparseEndpoint.set_implicit_argument_type()
+                <endpoint#endpoint.ArgparseEndpoint.set_implicit_argument_type>`_
+        *   `Interface <endpoint#endpoint.Interface>`_
+            *   `Interface.__init__()
+                <endpoint#endpoint.Interface.__init_\_>`_
+            *   `Interface.parse_cli()
+                <endpoint#endpoint.Interface.parse_cli>`_
+            *   `Interface.path() <endpoint#endpoint.Interface.path>`_
+        *   `NativeEndpoint <endpoint#endpoint.NativeEndpoint>`_
+            *   `NativeEndpoint.DEFAULT_PARSER
+                <endpoint#endpoint.NativeEndpoint.DEFAULT_PARSER>`_
+            *   `NativeEndpoint.__init__()
+                <endpoint#endpoint.NativeEndpoint.__init_\_>`_
+            *   `NativeEndpoint.add_argument()
+                <endpoint#endpoint.NativeEndpoint.add_argument>`_
+            *   `NativeEndpoint.call()
+                <endpoint#endpoint.NativeEndpoint.call>`_
+            *   `NativeEndpoint.change_argument()
+                <endpoint#endpoint.NativeEndpoint.change_argument>`_
+            *   `NativeEndpoint.copy_arguments()
+                <endpoint#endpoint.NativeEndpoint.copy_arguments>`_
+            *   `NativeEndpoint.from_function()
+                <endpoint#endpoint.NativeEndpoint.from_function>`_
+            *   `NativeEndpoint.generate_help()
+                <endpoint#endpoint.NativeEndpoint.generate_help>`_
+            *   `NativeEndpoint.get_help_str()
+                <endpoint#endpoint.NativeEndpoint.get_help_str>`_
+            *   `NativeEndpoint.guess_letters_and_shortforms()
+                <endpoint#endpoint.NativeEndpoint.guess_letters_and_shortforms>`_
+            *   `NativeEndpoint.parse()
+                <endpoint#endpoint.NativeEndpoint.parse>`_
+            *   `NativeEndpoint.set_calling_func()
+                <endpoint#endpoint.NativeEndpoint.set_calling_func>`_
+            *   `NativeEndpoint.set_help_str()
+                <endpoint#endpoint.NativeEndpoint.set_help_str>`_
+            *   `NativeEndpoint.to_argparse()
+                <endpoint#endpoint.NativeEndpoint.to_argparse>`_
+            *   `NativeEndpoint.to_argparse_endpoint()
+                <endpoint#endpoint.NativeEndpoint.to_argparse_endpoint>`_
+        *   `NativeParser <endpoint#endpoint.NativeParser>`_
+            *   `NativeParser.IS_FULLY_FEATURED
+                <endpoint#endpoint.NativeParser.IS_FULLY_FEATURED>`_
+            *   `NativeParser.__init__()
+                <endpoint#endpoint.NativeParser.__init_\_>`_
+            *   `NativeParser.explain_flag()
+                <endpoint#endpoint.NativeParser.explain_flag>`_
+            *   `NativeParser.list_known_flags()
+                <endpoint#endpoint.NativeParser.list_known_flags>`_
+            *   `NativeParser.parse_args()
+                <endpoint#endpoint.NativeParser.parse_args>`_
+            *   `NativeParser.parsers
+                <endpoint#endpoint.NativeParser.parsers>`_

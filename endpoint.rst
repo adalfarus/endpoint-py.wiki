@@ -147,6 +147,14 @@ description: str | None = None, add_help: bool = False)**
             *   **default** – Type used when argparse “cannot” convert
                 the type due to a bug.
 
+**class endpoint.endpoints.CallingFunc(*args, **kwargs)**
+
+    Bases: ``Protocol``[``P``, ``R``]
+
+    Protocol for custom endpoint invocation wrappers.
+
+    **__init__(*args, **kwargs)**
+
 **exception endpoint.endpoints.EndpointError(message: str)**
 
     Bases: ``Exception``
@@ -222,7 +230,7 @@ description: str | None = None, add_help: bool = False)**
         :Returns:
             Tuple of parsed positional and keyword arguments.
 
-    **abstractmethod set_calling_func(func: Callable) -> None**
+    **abstractmethod set_calling_func(func: CallingFunc) -> None**
 
         Set a custom invocation wrapper.
 
@@ -377,7 +385,9 @@ None = None, parser: Parser | None = None)**
             Copy of internal argument list.
 
     **classmethod from_function(function: Callable, name: str,
-    help_str: str = '', snakecase_replacement: str = '-', *,
+    help_str: str = '', snakecase_replacement: str = '-',
+    function_argument_ignore_prefix: str = '___',
+    ignored_function_arguments: tuple[str, ...] = ('cls', 'self'), *,
     generate_shortforms_and_letters: bool = True, calling_func:
     CallingFunc | None = None, parser: Parser | None = None) -> Self**
 
@@ -395,6 +405,12 @@ None = None, parser: Parser | None = None)**
             *   **snakecase_replacement** – Replacement for
                 underscores in metavars.
 
+            *   **function_argument_ignore_prefix** – What function
+                arguments with prefix should be ignored.
+
+            *   **ignored_function_arguments** – What argument names
+                should be ignored.
+
             *   **generate_shortforms_and_letters** – Whether to
                 auto-generate aliases.
 
@@ -406,8 +422,9 @@ None = None, parser: Parser | None = None)**
             Configured endpoint instance.
 
     **generate_help(prog: str = 'endpoint', automatic_help_args:
-    tuple[str, ...] = ('-?', '-h', '--?', '--help'), width: int | None
-    = None) -> str**
+    tuple[str, ...] = ('-?', '-h', '--?', '--help'),
+    automatic_help_type: Literal['native', 'argparse'] = 'native',
+    width: int | None = None) -> str**
 
         Render argparse-like help text for this endpoint.
 
@@ -417,6 +434,10 @@ None = None, parser: Parser | None = None)**
 
             *   **automatic_help_args** – Help tokens shown in usage
                 output.
+
+            *   **automatic_help_type** – If positional arguments
+                should be under a different header than keyword
+                arguments.
 
             *   **width** – Optional wrapping width; autodetected when
                 ``None``.
@@ -449,7 +470,8 @@ None = None, parser: Parser | None = None)**
 
     **parse(arguments: list[str] | None = None, *, skip_first_arg:
     bool = True, automatic_help_args: tuple[str, ...] = ('-?', '-h',
-    '--?', '--help')) -> tuple[list[Any], dict[str, Any]]**
+    '--?', '--help'), automatic_help_type: Literal['native',
+    'argparse'] = 'native') -> tuple[list[Any], dict[str, Any]]**
 
         Parse arguments, call endpoint function, and return parsed
         values.
@@ -462,6 +484,10 @@ None = None, parser: Parser | None = None)**
 
             *   **automatic_help_args** – Tokens that trigger help
                 output.
+
+            *   **automatic_help_type** – If positional arguments
+                should be under a different header than keyword
+                arguments.
 
         :Returns:
             Tuple of parsed positional and keyword arguments.
@@ -756,11 +782,13 @@ endpoint.interface module
 
 **class endpoint.interface.Interface(interface_name: str,
 default_endpoint_or_message: EndpointProtocol | Callable | str | None
-= None, endpoint_calling_func: Callable | None = None,
+= None, endpoint_calling_func: CallingFunc | None = None,
 automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?', '--help'),
 automatic_long_help_args: tuple[str, ...] = ('--?', '--help'),
 help_separator: str = ' -> ', structure: _Node | None = None,
 add_to_structure: bool = True, *, path_separator: str = '::',
+function_argument_ignore_prefix: str = '___',
+ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
 generate_shortforms_and_letters: bool = True,
 native_endpoint_default_parser: Parser | None = None)**
 
@@ -774,12 +802,14 @@ native_endpoint_default_parser: Parser | None = None)**
 
     **__init__(interface_name: str, default_endpoint_or_message:
     EndpointProtocol | Callable | str | None = None,
-    endpoint_calling_func: Callable | None = None,
+    endpoint_calling_func: CallingFunc | None = None,
     automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?',
     '--help'), automatic_long_help_args: tuple[str, ...] = ('--?',
     '--help'), help_separator: str = ' -> ', structure: _Node | None =
     None, add_to_structure: bool = True, *, path_separator: str =
-    '::', generate_shortforms_and_letters: bool = True,
+    '::', function_argument_ignore_prefix: str = '___',
+    ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
+    generate_shortforms_and_letters: bool = True,
     native_endpoint_default_parser: Parser | None = None) -> None**
 
         Initialize interface configuration and root structure.
@@ -810,6 +840,13 @@ native_endpoint_default_parser: Parser | None = None)**
 
             *   **path_separator** – Token separator used while
                 registering paths.
+
+            *   **function_argument_ignore_prefix** – The prefix of
+                arguments that should be ignored while using
+                .from_func
+
+            *   **ignored_function_arguments** – What argument names
+                should be ignored while using .from_func
 
             *   **generate_shortforms_and_letters** – Whether
                 function-derived endpoints auto-generate aliases.
@@ -918,7 +955,7 @@ ArgumentParsingError] | None)**
 
     ``kwarg_only: bool``
 
-    **left_column() -> str**
+    **left_column(split_positionals: bool) -> str**
 
         Build left help-column text.
 
@@ -951,7 +988,7 @@ ArgumentParsingError] | None)**
 
     ``required: bool``
 
-    **right_column() -> str**
+    **right_column(split_positionals: bool) -> str**
 
         Build right help-column text.
 
@@ -1904,3 +1941,612 @@ Module contents
 ===============
 
 TBA
+
+**class endpoint.ArgparseEndpoint(*, prog: str = 'endpoint',
+description: str | None = None, add_help: bool = False)**
+
+    Bases: `EndpointProtocol <#endpoint.endpoints.EndpointProtocol>`_
+
+    Adapter implementing ``EndpointProtocol`` on top of argparse.
+
+    The wrapper keeps a stable endpoint API while delegating parsing
+    behavior to ``argparse.ArgumentParser``.
+
+    **__init__(*, prog: str = 'endpoint', description: str | None =
+    None, add_help: bool = False) -> None**
+
+        Create an argparse-backed endpoint.
+
+        :Parameters:
+            *   **prog** – Program name used by argparse help output.
+
+            *   **description** – Optional argparse description text.
+
+            *   **add_help** – Whether argparse should auto-add
+                ``-h/--help``.
+
+    **add_argument(*args, **kwargs) -> None**
+
+        Delegate argument registration to underlying argparse parser.
+
+    **call(args: tuple[Any], kwargs: dict[str, Any]) -> None**
+
+        Execute the configured callback with parsed values.
+
+        :Parameters:
+            *   **args** – Positional values passed to callback.
+
+            *   **kwargs** – Keyword values passed to callback.
+
+    **clear_implicit_argument_defaults() -> None**
+
+        Remove all stored implicit defaults.
+
+    **generate_help(prog: str = 'endpoint', automatic_help_args:
+    tuple[str, ...] = ('-?', '-h', '--?', '--help')) -> str**
+
+        Generate help output for the wrapped argparse parser.
+
+        :Parameters:
+            *   **prog** – Program name override for formatter
+                compatibility.
+
+            *   **automatic_help_args** – Unused compatibility
+                parameter.
+
+        :Returns:
+            Generated help text.
+
+    **get_argparse() -> ArgumentParser**
+
+        Expose the underlying argparse parser instance.
+
+        :Returns:
+            Wrapped ``ArgumentParser``.
+
+    **get_help_str() -> str**
+
+        Return custom prepended help text.
+
+        :Returns:
+            Endpoint help prefix.
+
+    **parse(arguments: list[str] | None = None, *, skip_first_arg:
+    bool = True, automatic_help_args: tuple[str, ...] = ('-?', '-h',
+    '--?', '--help')) -> tuple[list[Any], dict[str, Any]]**
+
+        Parse argv with argparse and invoke callback when configured.
+
+        :Parameters:
+            *   **arguments** – Explicit argv list; defaults to
+                ``sys.argv``.
+
+            *   **skip_first_arg** – Skip program path token.
+
+            *   **automatic_help_args** – Tokens that trigger
+                help-return shortcut.
+
+        :Returns:
+            Tuple of positional values (always empty) and parsed
+            kwargs.
+
+    **set_argparse(parser: ArgumentParser) -> None**
+
+        Replace the wrapped argparse parser.
+
+        :Parameters:
+            **parser** – Parser instance to wrap.
+
+    **set_calling_func(func: Callable) -> None**
+
+        Set the callback executed after parsing.
+
+        :Parameters:
+            **func** – Callable receiving parsed args and kwargs.
+
+    **set_help_str(help_str: str) -> None**
+
+        Set custom prepended help text.
+
+        :Parameters:
+            **help_str** – Text prepended before argparse help output.
+
+    **set_implicit_argument_default(arg_name: str, default: Any) ->
+    None**
+
+        Store fallback default for mixed positional/keyword argument
+        cases.
+
+        :Parameters:
+            *   **arg_name** – Argument destination name.
+
+            *   **default** – Value used when argparse suppresses the
+                destination.
+
+    **set_implicit_argument_type(arg_name: str, default: Any) ->
+    None**
+
+        Store type for mixed positional/keyword argument cases.
+
+        :Parameters:
+            *   **arg_name** – Argument destination name.
+
+            *   **default** – Type used when argparse “cannot” convert
+                the type due to a bug.
+
+**class endpoint.Interface(interface_name: str,
+default_endpoint_or_message: EndpointProtocol | Callable | str | None
+= None, endpoint_calling_func: CallingFunc | None = None,
+automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?', '--help'),
+automatic_long_help_args: tuple[str, ...] = ('--?', '--help'),
+help_separator: str = ' -> ', structure: _Node | None = None,
+add_to_structure: bool = True, *, path_separator: str = '::',
+function_argument_ignore_prefix: str = '___',
+ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
+generate_shortforms_and_letters: bool = True,
+native_endpoint_default_parser: Parser | None = None)**
+
+    Bases: ``object``
+
+    Command router that maps CLI paths to endpoint parsers/callables.
+
+    The interface keeps a command tree, resolves the best matching
+    path prefix, and delegates remaining tokens to the selected
+    endpoint parser.
+
+    **__init__(interface_name: str, default_endpoint_or_message:
+    EndpointProtocol | Callable | str | None = None,
+    endpoint_calling_func: CallingFunc | None = None,
+    automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?',
+    '--help'), automatic_long_help_args: tuple[str, ...] = ('--?',
+    '--help'), help_separator: str = ' -> ', structure: _Node | None =
+    None, add_to_structure: bool = True, *, path_separator: str =
+    '::', function_argument_ignore_prefix: str = '___',
+    ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
+    generate_shortforms_and_letters: bool = True,
+    native_endpoint_default_parser: Parser | None = None) -> None**
+
+        Initialize interface configuration and root structure.
+
+        :Parameters:
+            *   **interface_name** – Root command name.
+
+            *   **default_endpoint_or_message** – Default
+                endpoint/callable/message for unmatched paths.
+
+            *   **endpoint_calling_func** – Optional wrapper invoked
+                around endpoint calls.
+
+            *   **automatic_help_args** – Tokens that trigger built-in
+                help output.
+
+            *   **automatic_long_help_args** – Subset of help tokens
+                that always request endpoint help.
+
+            *   **help_separator** – Separator used in rendered
+                path/help output.
+
+            *   **structure** – Optional pre-built structure tree to
+                adopt.
+
+            *   **add_to_structure** – Whether unknown path segments
+                may be created on registration.
+
+            *   **path_separator** – Token separator used while
+                registering paths.
+
+            *   **function_argument_ignore_prefix** – The prefix of
+                arguments that should be ignored while using
+                .from_func
+
+            *   **ignored_function_arguments** – What argument names
+                should be ignored while using .from_func
+
+            *   **generate_shortforms_and_letters** – Whether
+                function-derived endpoints auto-generate aliases.
+
+            *   **native_endpoint_default_parser** – Parser preset for
+                auto-wrapped callables.
+
+        :Returns:
+            None.
+
+        :Raises:
+            **ValueError** – If long-help tokens are not included in
+            ``automatic_help_args``.
+
+    **parse_cli(arguments: list[str] | None = None, *, skip_first_arg:
+    bool = True) -> tuple[str, tuple[list[Any], dict[str, Any]]]**
+
+        Parse CLI input, dispatch path, and parse endpoint arguments.
+
+        :Parameters:
+            *   **arguments** – Raw CLI tokens, or ``None`` to use
+                ``sys.argv``.
+
+            *   **skip_first_arg** – Whether to skip first token
+                during parsing.
+
+        :Returns:
+            ``(resolved_path, parsed_endpoint_arguments)``.
+
+        :Raises:
+            **SystemExit** – On automatic help output paths.
+
+    **path(path: str, endpoint: EndpointProtocol | Callable | None =
+    None, help_: str | None = None, /, replace_endpoint: bool = True)
+    -> None**
+
+        Register or update one command path endpoint.
+
+        Non-endpoint callables are wrapped into `NativeEndpoint
+        <#endpoint.NativeEndpoint>`_ using this interface’s
+        parser-generation options.
+
+        :Parameters:
+            *   **path** – Command path to register.
+
+            *   **endpoint** – Endpoint object or callable.
+
+            *   **help** – Optional path help text.
+
+            *   **replace_endpoint** – Whether existing endpoint
+                replacement is allowed.
+
+        :Returns:
+            None.
+
+        :Raises:
+            `StructureError <#endpoint.structure.StructureError>`_ –
+            If registration violates structure constraints.
+
+**class endpoint.NativeEndpoint(name: str, help_str: str = '',
+function: Callable | None = None, *, calling_func: CallingFunc | None
+= None, parser: Parser | None = None)**
+
+    Bases: `EndpointProtocol <#endpoint.endpoints.EndpointProtocol>`_
+
+    Represents the endpoint of a trace from an argument structure
+    object.
+
+    The *EndPoint* class serves as a container for functions
+    associated with a particular argument path, providing a way to
+    call the function with predefined arguments and keyword arguments.
+
+    :Variables:
+        *   **_arguments** – Registered endpoint argument definitions.
+
+        *   **_function** – Function executed when the endpoint is
+            called.
+
+    ``DEFAULT_PARSER``
+
+        alias of `NativeParser
+        <#endpoint.native_parser.NativeParser>`_
+
+    **__init__(name: str, help_str: str = '', function: Callable |
+    None = None, *, calling_func: CallingFunc | None = None, parser:
+    Parser | None = None) -> None**
+
+        Create a native endpoint.
+
+        :Parameters:
+            *   **name** – Endpoint/program display name.
+
+            *   **help_str** – Endpoint description used in help text.
+
+            *   **function** – Callable executed when parse succeeds.
+
+            *   **calling_func** – Optional invocation wrapper around
+                ``function``.
+
+            *   **parser** – Custom parser instance; defaults to
+                `DEFAULT_PARSER
+                <#endpoint.NativeEndpoint.DEFAULT_PARSER>`_.
+
+    **add_argument(name: str, alternative_names: list[str] | None =
+    None, letter: str | None = None, types:
+    list[type[~endpoint.endpoints.D]] | None = None, default:
+    ~endpoint.endpoints.D | ~endpoint.functional.NoDefault =
+    <NoDefault Object>, choices: list[~endpoint.endpoints.D] | None =
+    None, required: bool = False, positional_only: bool = False,
+    kwarg_only: bool = False, help_: str = '', metavar: str | None =
+    None, nargs: ~endpoint.native_parser.NArgsMode |
+    ~endpoint.native_parser.NArgsOneOrMore |
+    ~endpoint.native_parser.NArgsZeroOrMore |
+    type[~endpoint.native_parser.NArgsOneOrMore] |
+    type[~endpoint.native_parser.NArgsZeroOrMore] |
+    ~endpoint.native_parser.NArgsModeNumber |
+    ~endpoint.native_parser.NArgsMinMax = <function
+    NArgsMode.ONE_OR_MORE>, checking_func:
+    ~collections.abc.Callable[[~endpoint.native_parser.Argument,
+    ~typing.Any], ~typing.Any |
+    ~endpoint.native_parser.ArgumentParsingError] | None = None,
+    automatically_reorder_arguments: bool = False) -> None**
+
+        Register a new argument specification on the endpoint.
+
+        :Parameters:
+            *   **name** – Primary internal argument name.
+
+            *   **alternative_names** – Optional long-form aliases.
+
+            *   **letter** – Optional one-letter short flag.
+
+            *   **types** – Allowed Python types for parsed values.
+
+            *   **default** – Default value when not provided on the
+                CLI.
+
+            *   **choices** – Explicit allowed values.
+
+            *   **required** – Whether parsing should fail when
+                argument is missing.
+
+            *   **positional_only** – Whether argument can only be
+                provided positionally.
+
+            *   **kwarg_only** – Whether argument can only be provided
+                as a flag.
+
+            *   **help** – Human-readable help description.
+
+            *   **metavar** – Display name in usage/help output.
+
+            *   **nargs** – Cardinality specification for consumed
+                values.
+
+            *   **checking_func** – Optional post-parse validation
+                function.
+
+            *   **automatically_reorder_arguments** – Reorder required
+                arguments first.
+
+        :Raises:
+            **ValueError** – On incompatible argument mode
+            combinations.
+
+    **call(args: list[Any], kwargs: dict[str, Any]) -> None**
+
+        Execute the endpoint function with parsed arguments.
+
+        :Parameters:
+            *   **args** – Positional call arguments.
+
+            *   **kwargs** – Keyword call arguments.
+
+    **change_argument(name: str, automatically_reorder_arguments: bool
+    = False, **kwargs: Unpack[ArgumentChanges]) -> None**
+
+        Modify an existing argument definition.
+
+        :Parameters:
+            *   **name** – Name of the argument to update.
+
+            *   **automatically_reorder_arguments** – Reorder required
+                arguments first.
+
+            *   **kwargs** – Argument fields to update.
+
+        :Raises:
+            **ValueError** – If no argument with ``name`` exists.
+
+    **copy_arguments() -> list[`Argument
+    <#endpoint.native_parser.Argument>`_]**
+
+        Return a shallow copy of registered argument definitions.
+
+        :Returns:
+            Copy of internal argument list.
+
+    **classmethod from_function(function: Callable, name: str,
+    help_str: str = '', snakecase_replacement: str = '-',
+    function_argument_ignore_prefix: str = '___',
+    ignored_function_arguments: tuple[str, ...] = ('cls', 'self'), *,
+    generate_shortforms_and_letters: bool = True, calling_func:
+    CallingFunc | None = None, parser: Parser | None = None) -> Self**
+
+        Create an endpoint by analyzing a callable signature.
+
+        :Parameters:
+            *   **function** – Source callable used to generate
+                arguments.
+
+            *   **name** – Endpoint/program display name.
+
+            *   **help_str** – Explicit help override; inferred when
+                empty.
+
+            *   **snakecase_replacement** – Replacement for
+                underscores in metavars.
+
+            *   **function_argument_ignore_prefix** – What function
+                arguments with prefix should be ignored.
+
+            *   **ignored_function_arguments** – What argument names
+                should be ignored.
+
+            *   **generate_shortforms_and_letters** – Whether to
+                auto-generate aliases.
+
+            *   **calling_func** – Optional custom invocation wrapper.
+
+            *   **parser** – Optional parser backend implementation.
+
+        :Returns:
+            Configured endpoint instance.
+
+    **generate_help(prog: str = 'endpoint', automatic_help_args:
+    tuple[str, ...] = ('-?', '-h', '--?', '--help'),
+    automatic_help_type: Literal['native', 'argparse'] = 'native',
+    width: int | None = None) -> str**
+
+        Render argparse-like help text for this endpoint.
+
+        :Parameters:
+            *   **prog** – Program/command name shown in the usage
+                line.
+
+            *   **automatic_help_args** – Help tokens shown in usage
+                output.
+
+            *   **automatic_help_type** – If positional arguments
+                should be under a different header than keyword
+                arguments.
+
+            *   **width** – Optional wrapping width; autodetected when
+                ``None``.
+
+        :Returns:
+            Formatted endpoint help text.
+
+    **get_help_str() -> str**
+
+        Return endpoint-level description text.
+
+        :Returns:
+            Description used in help rendering.
+
+    **guess_letters_and_shortforms(guess_letters_: bool = True,
+    guess_prefix_shortforms_: bool = True, guess_shortforms_: bool =
+    True) -> None**
+
+        Populate aliases and optional letters for registered
+        arguments.
+
+        :Parameters:
+            *   **guess_letters** – Enable single-letter guessing.
+
+            *   **guess_prefix_shortforms** – Enable compact prefix
+                alias guessing.
+
+            *   **guess_shortforms** – Enable token-aware shortform
+                guessing.
+
+    **parse(arguments: list[str] | None = None, *, skip_first_arg:
+    bool = True, automatic_help_args: tuple[str, ...] = ('-?', '-h',
+    '--?', '--help'), automatic_help_type: Literal['native',
+    'argparse'] = 'native') -> tuple[list[Any], dict[str, Any]]**
+
+        Parse arguments, call endpoint function, and return parsed
+        values.
+
+        :Parameters:
+            *   **arguments** – Explicit argv list; defaults to
+                ``sys.argv``.
+
+            *   **skip_first_arg** – Skip program path in argv.
+
+            *   **automatic_help_args** – Tokens that trigger help
+                output.
+
+            *   **automatic_help_type** – If positional arguments
+                should be under a different header than keyword
+                arguments.
+
+        :Returns:
+            Tuple of parsed positional and keyword arguments.
+
+    **set_calling_func(func: Callable | None) -> None**
+
+        Set or clear the custom call wrapper.
+
+        :Parameters:
+            **func** – Wrapper callable or ``None`` to disable
+            wrapping.
+
+    **set_help_str(help_str: str) -> None**
+
+        Set endpoint-level description text.
+
+        :Parameters:
+            **help_str** – Description used in help rendering.
+
+    **to_argparse() -> ArgumentParser**
+
+        Build a standalone ``argparse.ArgumentParser``.
+
+        :Returns:
+            Populated argparse parser mirroring this endpoint.
+
+    **to_argparse_endpoint() -> `ArgparseEndpoint
+    <#endpoint.endpoints.ArgparseEndpoint>`_**
+
+        Build an `ArgparseEndpoint <#endpoint.ArgparseEndpoint>`_ from
+        current argument definitions.
+
+        :Returns:
+            Populated `ArgparseEndpoint
+            <#endpoint.ArgparseEndpoint>`_.
+
+**class endpoint.NativeParser(enabled_flags:
+NativeParserEnabledFlags)**
+
+    Bases: `Parser <#endpoint.native_parser.Parser>`_
+
+    Full-featured deterministic endpoint parser.
+
+    This parser tokenizes CLI text, resolves argument names/aliases,
+    applies type fragments, and enforces required/default/nargs
+    behavior.
+
+    ``IS_FULLY_FEATURED: bool = True``
+
+    **__init__(enabled_flags: NativeParserEnabledFlags) -> None**
+
+        Initialize parser and fragment instances from enabled flags.
+
+        :Parameters:
+            **enabled_flags** – Parser and fragment configuration
+            values.
+
+        :Returns:
+            None.
+
+    **explain_flag(flag_name: str) -> str**
+
+        Return a human-readable explanation for one parser flag.
+
+        :Parameters:
+            **flag_name** – Flag to explain.
+
+        :Returns:
+            Description string.
+
+        :Raises:
+            **ValueError** – If flag is unknown.
+
+    **list_known_flags() -> dict[str, `type
+    <#endpoint.functional.ArgumentAnalysis.type>`_[Any]]**
+
+        Discover runtime-supported flag names and their value types.
+
+        :Returns:
+            Flag-name/type mapping.
+
+    **parse_args(args: list[str], arguments: list[Argument],
+    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
+    tuple[list[Any], dict[str, Any]]**
+
+        Parse CLI tokens against endpoint argument definitions.
+
+        :Parameters:
+            *   **args** – Raw CLI token list.
+
+            *   **arguments** – Argument metadata for target endpoint.
+
+            *   **endpoint_path** – Endpoint identifier used in
+                diagnostics.
+
+        :Returns:
+            Parsed ``(positionals, kwargs)``.
+
+        :Raises:
+            `ArgumentParsingError
+            <#endpoint.native_parser.ArgumentParsingError>`_ – On
+            unrecoverable parse failures.
+
+    ``parsers: dict[`type
+    <#endpoint.functional.ArgumentAnalysis.type>`_[E],
+    `NativeParserFragment
+    <#endpoint.native_parser.NativeParserFragment>`_[E]]``
