@@ -762,7 +762,7 @@ automatic_long_help_args: tuple[str, ...] = ('--?', '--help'),
 help_separator: str = ' -> ', structure: _Node | None = None,
 add_to_structure: bool = True, *, path_separator: str = '::',
 generate_shortforms_and_letters: bool = True,
-native_endpoint_default_parser: str = 'native')**
+native_endpoint_default_parser: Parser | None = None)**
 
     Bases: ``object``
 
@@ -780,7 +780,7 @@ native_endpoint_default_parser: str = 'native')**
     '--help'), help_separator: str = ' -> ', structure: _Node | None =
     None, add_to_structure: bool = True, *, path_separator: str =
     '::', generate_shortforms_and_letters: bool = True,
-    native_endpoint_default_parser: str = 'native') -> None**
+    native_endpoint_default_parser: Parser | None = None) -> None**
 
         Initialize interface configuration and root structure.
 
@@ -814,8 +814,8 @@ native_endpoint_default_parser: str = 'native')**
             *   **generate_shortforms_and_letters** – Whether
                 function-derived endpoints auto-generate aliases.
 
-            *   **native_endpoint_default_parser** – Parser preset key
-                for auto-wrapped callables.
+            *   **native_endpoint_default_parser** – Parser preset for
+                auto-wrapped callables.
 
         :Returns:
             None.
