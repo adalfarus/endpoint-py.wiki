@@ -1909,7 +1909,7 @@ replace_endpoint: bool = False, separator: str = '::') -> _Node**
         None.
 
 **endpoint.structure.structure_help(structure: _Node, *, separator:
-str = ' -> ') -> str**
+str = ' -> ', show_help_args: bool = False) -> str**
 
     Render command-tree help output.
 
@@ -1932,6 +1932,9 @@ str = ' -> ') -> str**
 
         *   **separator** – Separator used for displayed command
             paths.
+
+        *   **show_help_args** – If automatic help args for endpoints
+            should be shown.
 
     :Returns:
         Formatted multi-line command help text.
