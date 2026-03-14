@@ -386,7 +386,7 @@ None = None, parser: Parser | None = None)**
 
     **classmethod from_function(function: Callable, name: str,
     help_str: str = '', snakecase_replacement: str = '-',
-    function_argument_ignore_prefix: str = '___',
+    function_argument_ignore_prefix: str = '_',
     ignored_function_arguments: tuple[str, ...] = ('cls', 'self'), *,
     generate_shortforms_and_letters: bool = True, calling_func:
     CallingFunc | None = None, parser: Parser | None = None) -> Self**
@@ -787,7 +787,7 @@ automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?', '--help'),
 automatic_long_help_args: tuple[str, ...] = ('--?', '--help'),
 help_separator: str = ' -> ', structure: _Node | None = None,
 add_to_structure: bool = True, *, path_separator: str = '::',
-function_argument_ignore_prefix: str = '___',
+function_argument_ignore_prefix: str = '_',
 ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
 generate_shortforms_and_letters: bool = True,
 native_endpoint_default_parser: Parser | None = None)**
@@ -807,7 +807,7 @@ native_endpoint_default_parser: Parser | None = None)**
     '--help'), automatic_long_help_args: tuple[str, ...] = ('--?',
     '--help'), help_separator: str = ' -> ', structure: _Node | None =
     None, add_to_structure: bool = True, *, path_separator: str =
-    '::', function_argument_ignore_prefix: str = '___',
+    '::', function_argument_ignore_prefix: str = '_',
     ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
     generate_shortforms_and_letters: bool = True,
     native_endpoint_default_parser: Parser | None = None) -> None**
@@ -2081,7 +2081,7 @@ automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?', '--help'),
 automatic_long_help_args: tuple[str, ...] = ('--?', '--help'),
 help_separator: str = ' -> ', structure: _Node | None = None,
 add_to_structure: bool = True, *, path_separator: str = '::',
-function_argument_ignore_prefix: str = '___',
+function_argument_ignore_prefix: str = '_',
 ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
 generate_shortforms_and_letters: bool = True,
 native_endpoint_default_parser: Parser | None = None)**
@@ -2101,7 +2101,7 @@ native_endpoint_default_parser: Parser | None = None)**
     '--help'), automatic_long_help_args: tuple[str, ...] = ('--?',
     '--help'), help_separator: str = ' -> ', structure: _Node | None =
     None, add_to_structure: bool = True, *, path_separator: str =
-    '::', function_argument_ignore_prefix: str = '___',
+    '::', function_argument_ignore_prefix: str = '_',
     ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
     generate_shortforms_and_letters: bool = True,
     native_endpoint_default_parser: Parser | None = None) -> None**
@@ -2341,7 +2341,7 @@ function: Callable | None = None, *, calling_func: CallingFunc | None
 
     **classmethod from_function(function: Callable, name: str,
     help_str: str = '', snakecase_replacement: str = '-',
-    function_argument_ignore_prefix: str = '___',
+    function_argument_ignore_prefix: str = '_',
     ignored_function_arguments: tuple[str, ...] = ('cls', 'self'), *,
     generate_shortforms_and_letters: bool = True, calling_func:
     CallingFunc | None = None, parser: Parser | None = None) -> Self**
