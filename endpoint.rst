@@ -77,6 +77,11 @@ description: str | None = None, add_help: bool = False)**
         :Returns:
             Wrapped ``ArgumentParser``.
 
+    **get_function() -> None | Callable**
+
+        Returns the function the endpoint will be calling. Can return
+        None if no function was set.
+
     **get_help_str() -> str**
 
         Return custom prepended help text.
@@ -110,7 +115,7 @@ description: str | None = None, add_help: bool = False)**
         :Parameters:
             **parser** – Parser instance to wrap.
 
-    **set_calling_func(func: Callable) -> None**
+    **set_calling_func(func: Callable | None) -> None**
 
         Set the callback executed after parsing.
 
@@ -146,14 +151,6 @@ description: str | None = None, add_help: bool = False)**
 
             *   **default** – Type used when argparse “cannot” convert
                 the type due to a bug.
-
-**class endpoint.endpoints.CallingFunc(*args, **kwargs)**
-
-    Bases: ``Protocol``[``P``, ``R``]
-
-    Protocol for custom endpoint invocation wrappers.
-
-    **__init__(*args, **kwargs)**
 
 **exception endpoint.endpoints.EndpointError(message: str)**
 
@@ -205,6 +202,11 @@ description: str | None = None, add_help: bool = False)**
         :Returns:
             Formatted help text.
 
+    **abstractmethod get_function() -> None | Callable**
+
+        Returns the function the endpoint will be calling. Can return
+        None if no function was set.
+
     **abstractmethod get_help_str() -> str**
 
         Return the endpoint-level descriptive help text.
@@ -230,7 +232,9 @@ description: str | None = None, add_help: bool = False)**
         :Returns:
             Tuple of parsed positional and keyword arguments.
 
-    **abstractmethod set_calling_func(func: CallingFunc) -> None**
+    **abstractmethod set_calling_func(func:
+    Callable[[Concatenate[EndpointProtocol, Callable[[P], R], P]], R])
+    -> None**
 
         Set a custom invocation wrapper.
 
@@ -246,7 +250,8 @@ description: str | None = None, add_help: bool = False)**
             **help_str** – Plain text used as endpoint description.
 
 **class endpoint.endpoints.NativeEndpoint(name: str, help_str: str =
-'', function: Callable | None = None, *, calling_func: CallingFunc |
+'', function: Callable | None = None, *, calling_func:
+Callable[[Concatenate[EndpointProtocol, Callable[[P], R], P]], R] |
 None = None, parser: Parser | None = None)**
 
     Bases: `EndpointProtocol <#endpoint.endpoints.EndpointProtocol>`_
@@ -270,8 +275,9 @@ None = None, parser: Parser | None = None)**
         <#endpoint.native_parser.NativeParser>`_
 
     **__init__(name: str, help_str: str = '', function: Callable |
-    None = None, *, calling_func: CallingFunc | None = None, parser:
-    Parser | None = None) -> None**
+    None = None, *, calling_func:
+    Callable[[Concatenate[EndpointProtocol, Callable[[P], R], P]], R]
+    | None = None, parser: Parser | None = None) -> None**
 
         Create a native endpoint.
 
@@ -389,7 +395,8 @@ None = None, parser: Parser | None = None)**
     function_argument_ignore_prefix: str = '_',
     ignored_function_arguments: tuple[str, ...] = ('cls', 'self'), *,
     generate_shortforms_and_letters: bool = True, calling_func:
-    CallingFunc | None = None, parser: Parser | None = None) -> Self**
+    Callable[[Concatenate[EndpointProtocol, Callable[[P], R], P]], R]
+    | None = None, parser: Parser | None = None) -> Self**
 
         Create an endpoint by analyzing a callable signature.
 
@@ -444,6 +451,11 @@ None = None, parser: Parser | None = None)**
 
         :Returns:
             Formatted endpoint help text.
+
+    **get_function() -> None | Callable**
+
+        Returns the function the endpoint will be calling. Can return
+        None if no function was set.
 
     **get_help_str() -> str**
 
@@ -782,8 +794,9 @@ endpoint.interface module
 
 **class endpoint.interface.Interface(interface_name: str,
 default_endpoint_or_message: EndpointProtocol | Callable | str | None
-= None, endpoint_calling_func: CallingFunc | None = None,
-automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?', '--help'),
+= None, endpoint_calling_func: Callable[[Concatenate[EndpointProtocol,
+Callable[[P], R], P]], R] | None = None, automatic_help_args:
+tuple[str, ...] = ('-?', '-h', '--?', '--help'),
 automatic_long_help_args: tuple[str, ...] = ('--?', '--help'),
 help_separator: str = ' -> ', structure: _Node | None = None,
 add_to_structure: bool = True, *, path_separator: str = '::',
@@ -802,12 +815,13 @@ native_endpoint_default_parser: Parser | None = None)**
 
     **__init__(interface_name: str, default_endpoint_or_message:
     EndpointProtocol | Callable | str | None = None,
-    endpoint_calling_func: CallingFunc | None = None,
-    automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?',
-    '--help'), automatic_long_help_args: tuple[str, ...] = ('--?',
-    '--help'), help_separator: str = ' -> ', structure: _Node | None =
-    None, add_to_structure: bool = True, *, path_separator: str =
-    '::', function_argument_ignore_prefix: str = '_',
+    endpoint_calling_func: Callable[[Concatenate[EndpointProtocol,
+    Callable[[P], R], P]], R] | None = None, automatic_help_args:
+    tuple[str, ...] = ('-?', '-h', '--?', '--help'),
+    automatic_long_help_args: tuple[str, ...] = ('--?', '--help'),
+    help_separator: str = ' -> ', structure: _Node | None = None,
+    add_to_structure: bool = True, *, path_separator: str = '::',
+    function_argument_ignore_prefix: str = '_',
     ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
     generate_shortforms_and_letters: bool = True,
     native_endpoint_default_parser: Parser | None = None) -> None**
@@ -2007,6 +2021,11 @@ description: str | None = None, add_help: bool = False)**
         :Returns:
             Wrapped ``ArgumentParser``.
 
+    **get_function() -> None | Callable**
+
+        Returns the function the endpoint will be calling. Can return
+        None if no function was set.
+
     **get_help_str() -> str**
 
         Return custom prepended help text.
@@ -2040,7 +2059,7 @@ description: str | None = None, add_help: bool = False)**
         :Parameters:
             **parser** – Parser instance to wrap.
 
-    **set_calling_func(func: Callable) -> None**
+    **set_calling_func(func: Callable | None) -> None**
 
         Set the callback executed after parsing.
 
@@ -2079,8 +2098,9 @@ description: str | None = None, add_help: bool = False)**
 
 **class endpoint.Interface(interface_name: str,
 default_endpoint_or_message: EndpointProtocol | Callable | str | None
-= None, endpoint_calling_func: CallingFunc | None = None,
-automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?', '--help'),
+= None, endpoint_calling_func: Callable[[Concatenate[EndpointProtocol,
+Callable[[P], R], P]], R] | None = None, automatic_help_args:
+tuple[str, ...] = ('-?', '-h', '--?', '--help'),
 automatic_long_help_args: tuple[str, ...] = ('--?', '--help'),
 help_separator: str = ' -> ', structure: _Node | None = None,
 add_to_structure: bool = True, *, path_separator: str = '::',
@@ -2099,12 +2119,13 @@ native_endpoint_default_parser: Parser | None = None)**
 
     **__init__(interface_name: str, default_endpoint_or_message:
     EndpointProtocol | Callable | str | None = None,
-    endpoint_calling_func: CallingFunc | None = None,
-    automatic_help_args: tuple[str, ...] = ('-?', '-h', '--?',
-    '--help'), automatic_long_help_args: tuple[str, ...] = ('--?',
-    '--help'), help_separator: str = ' -> ', structure: _Node | None =
-    None, add_to_structure: bool = True, *, path_separator: str =
-    '::', function_argument_ignore_prefix: str = '_',
+    endpoint_calling_func: Callable[[Concatenate[EndpointProtocol,
+    Callable[[P], R], P]], R] | None = None, automatic_help_args:
+    tuple[str, ...] = ('-?', '-h', '--?', '--help'),
+    automatic_long_help_args: tuple[str, ...] = ('--?', '--help'),
+    help_separator: str = ' -> ', structure: _Node | None = None,
+    add_to_structure: bool = True, *, path_separator: str = '::',
+    function_argument_ignore_prefix: str = '_',
     ignored_function_arguments: tuple[str, ...] = ('cls', 'self'),
     generate_shortforms_and_letters: bool = True,
     native_endpoint_default_parser: Parser | None = None) -> None**
@@ -2204,8 +2225,9 @@ native_endpoint_default_parser: Parser | None = None)**
             If registration violates structure constraints.
 
 **class endpoint.NativeEndpoint(name: str, help_str: str = '',
-function: Callable | None = None, *, calling_func: CallingFunc | None
-= None, parser: Parser | None = None)**
+function: Callable | None = None, *, calling_func:
+Callable[[Concatenate[EndpointProtocol, Callable[[P], R], P]], R] |
+None = None, parser: Parser | None = None)**
 
     Bases: `EndpointProtocol <#endpoint.endpoints.EndpointProtocol>`_
 
@@ -2228,8 +2250,9 @@ function: Callable | None = None, *, calling_func: CallingFunc | None
         <#endpoint.native_parser.NativeParser>`_
 
     **__init__(name: str, help_str: str = '', function: Callable |
-    None = None, *, calling_func: CallingFunc | None = None, parser:
-    Parser | None = None) -> None**
+    None = None, *, calling_func:
+    Callable[[Concatenate[EndpointProtocol, Callable[[P], R], P]], R]
+    | None = None, parser: Parser | None = None) -> None**
 
         Create a native endpoint.
 
@@ -2347,7 +2370,8 @@ function: Callable | None = None, *, calling_func: CallingFunc | None
     function_argument_ignore_prefix: str = '_',
     ignored_function_arguments: tuple[str, ...] = ('cls', 'self'), *,
     generate_shortforms_and_letters: bool = True, calling_func:
-    CallingFunc | None = None, parser: Parser | None = None) -> Self**
+    Callable[[Concatenate[EndpointProtocol, Callable[[P], R], P]], R]
+    | None = None, parser: Parser | None = None) -> Self**
 
         Create an endpoint by analyzing a callable signature.
 
@@ -2402,6 +2426,11 @@ function: Callable | None = None, *, calling_func: CallingFunc | None
 
         :Returns:
             Formatted endpoint help text.
+
+    **get_function() -> None | Callable**
+
+        Returns the function the endpoint will be calling. Can return
+        None if no function was set.
 
     **get_help_str() -> str**
 

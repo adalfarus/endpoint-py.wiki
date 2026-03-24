@@ -21,6 +21,8 @@ endpoint
                 <endpoint#endpoint.endpoints.ArgparseEndpoint.generate_help>`_
             *   `ArgparseEndpoint.get_argparse()
                 <endpoint#endpoint.endpoints.ArgparseEndpoint.get_argparse>`_
+            *   `ArgparseEndpoint.get_function()
+                <endpoint#endpoint.endpoints.ArgparseEndpoint.get_function>`_
             *   `ArgparseEndpoint.get_help_str()
                 <endpoint#endpoint.endpoints.ArgparseEndpoint.get_help_str>`_
             *   `ArgparseEndpoint.parse()
@@ -35,9 +37,6 @@ endpoint
                 <endpoint#endpoint.endpoints.ArgparseEndpoint.set_implicit_argument_default>`_
             *   `ArgparseEndpoint.set_implicit_argument_type()
                 <endpoint#endpoint.endpoints.ArgparseEndpoint.set_implicit_argument_type>`_
-        *   `CallingFunc <endpoint#endpoint.endpoints.CallingFunc>`_
-            *   `CallingFunc.__init__()
-                <endpoint#endpoint.endpoints.CallingFunc.__init_\_>`_
         *   `EndpointError
             <endpoint#endpoint.endpoints.EndpointError>`_
             *   `EndpointError.__init__()
@@ -50,6 +49,8 @@ endpoint
                 <endpoint#endpoint.endpoints.EndpointProtocol.call>`_
             *   `EndpointProtocol.generate_help()
                 <endpoint#endpoint.endpoints.EndpointProtocol.generate_help>`_
+            *   `EndpointProtocol.get_function()
+                <endpoint#endpoint.endpoints.EndpointProtocol.get_function>`_
             *   `EndpointProtocol.get_help_str()
                 <endpoint#endpoint.endpoints.EndpointProtocol.get_help_str>`_
             *   `EndpointProtocol.parse()
@@ -76,6 +77,8 @@ endpoint
                 <endpoint#endpoint.endpoints.NativeEndpoint.from_function>`_
             *   `NativeEndpoint.generate_help()
                 <endpoint#endpoint.endpoints.NativeEndpoint.generate_help>`_
+            *   `NativeEndpoint.get_function()
+                <endpoint#endpoint.endpoints.NativeEndpoint.get_function>`_
             *   `NativeEndpoint.get_help_str()
                 <endpoint#endpoint.endpoints.NativeEndpoint.get_help_str>`_
             *   `NativeEndpoint.guess_letters_and_shortforms()
@@ -449,6 +452,8 @@ endpoint
                 <endpoint#endpoint.ArgparseEndpoint.generate_help>`_
             *   `ArgparseEndpoint.get_argparse()
                 <endpoint#endpoint.ArgparseEndpoint.get_argparse>`_
+            *   `ArgparseEndpoint.get_function()
+                <endpoint#endpoint.ArgparseEndpoint.get_function>`_
             *   `ArgparseEndpoint.get_help_str()
                 <endpoint#endpoint.ArgparseEndpoint.get_help_str>`_
             *   `ArgparseEndpoint.parse()
@@ -486,6 +491,8 @@ endpoint
                 <endpoint#endpoint.NativeEndpoint.from_function>`_
             *   `NativeEndpoint.generate_help()
                 <endpoint#endpoint.NativeEndpoint.generate_help>`_
+            *   `NativeEndpoint.get_function()
+                <endpoint#endpoint.NativeEndpoint.get_function>`_
             *   `NativeEndpoint.get_help_str()
                 <endpoint#endpoint.NativeEndpoint.get_help_str>`_
             *   `NativeEndpoint.guess_letters_and_shortforms()
