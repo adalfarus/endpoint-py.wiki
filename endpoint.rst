@@ -357,6 +357,9 @@ None = None, parser: Parser | None = None)**
             **ValueError** – On incompatible argument mode
             combinations.
 
+    **classmethod add_arguments(arguments: list[ArgumentAnalysis]) ->
+    Callable**
+
     **call(args: list[Any], kwargs: dict[str, Any]) -> None**
 
         Execute the endpoint function with parsed arguments.
@@ -733,8 +736,7 @@ list[Any] | str | None]**
         object.
 
 **endpoint.functional.break_type(type_annotation: Any) -> `BrokenType
-<#endpoint.functional.BrokenType>`_ | tuple[`BrokenType
-<#endpoint.functional.BrokenType>`_]**
+<#endpoint.functional.BrokenType>`_**
 
     Recursively normalize a typing annotation into `BrokenType
     <#endpoint.functional.BrokenType>`_.
@@ -1186,8 +1188,9 @@ NativeParserEnabledFlags)**
             Flag-name/type mapping.
 
     **parse_args(args: list[str], arguments: list[Argument],
-    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
-    tuple[list[Any], dict[str, Any]]**
+    endpoint_path: str, endpoint_help_func: Callable[[], str],
+    arg_arg: Argument | None = None, kwarg_arg: ArgumentAnalysis |
+    None = None) -> tuple[list[Any], dict[str, Any]]**
 
         Parse CLI tokens against endpoint argument definitions.
 
@@ -1198,6 +1201,8 @@ NativeParserEnabledFlags)**
 
             *   **endpoint_path** – Endpoint identifier used in
                 diagnostics.
+
+            *   **kwarg_arg** – What is used to parse extra kwargs.
 
         :Returns:
             Parsed ``(positionals, kwargs)``.
@@ -2332,6 +2337,9 @@ None = None, parser: Parser | None = None)**
             **ValueError** – On incompatible argument mode
             combinations.
 
+    **classmethod add_arguments(arguments: list[ArgumentAnalysis]) ->
+    Callable**
+
     **call(args: list[Any], kwargs: dict[str, Any]) -> None**
 
         Execute the endpoint function with parsed arguments.
@@ -2557,8 +2565,9 @@ NativeParserEnabledFlags)**
             Flag-name/type mapping.
 
     **parse_args(args: list[str], arguments: list[Argument],
-    endpoint_path: str, endpoint_help_func: Callable[[], str]) ->
-    tuple[list[Any], dict[str, Any]]**
+    endpoint_path: str, endpoint_help_func: Callable[[], str],
+    arg_arg: Argument | None = None, kwarg_arg: ArgumentAnalysis |
+    None = None) -> tuple[list[Any], dict[str, Any]]**
 
         Parse CLI tokens against endpoint argument definitions.
 
@@ -2569,6 +2578,8 @@ NativeParserEnabledFlags)**
 
             *   **endpoint_path** – Endpoint identifier used in
                 diagnostics.
+
+            *   **kwarg_arg** – What is used to parse extra kwargs.
 
         :Returns:
             Parsed ``(positionals, kwargs)``.

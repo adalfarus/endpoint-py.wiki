@@ -67,6 +67,8 @@ endpoint
                 <endpoint#endpoint.endpoints.NativeEndpoint.__init_\_>`_
             *   `NativeEndpoint.add_argument()
                 <endpoint#endpoint.endpoints.NativeEndpoint.add_argument>`_
+            *   `NativeEndpoint.add_arguments()
+                <endpoint#endpoint.endpoints.NativeEndpoint.add_arguments>`_
             *   `NativeEndpoint.call()
                 <endpoint#endpoint.endpoints.NativeEndpoint.call>`_
             *   `NativeEndpoint.change_argument()
@@ -481,6 +483,8 @@ endpoint
                 <endpoint#endpoint.NativeEndpoint.__init_\_>`_
             *   `NativeEndpoint.add_argument()
                 <endpoint#endpoint.NativeEndpoint.add_argument>`_
+            *   `NativeEndpoint.add_arguments()
+                <endpoint#endpoint.NativeEndpoint.add_arguments>`_
             *   `NativeEndpoint.call()
                 <endpoint#endpoint.NativeEndpoint.call>`_
             *   `NativeEndpoint.change_argument()
